@@ -69,6 +69,18 @@ Can do images, transcribe audio and video to text
 
 LLMs are good at translating one text/language into another. This can be used to disassemble assembler code into readable code (like C or an analysis). This is already used and some malware offers Prompt injection as countermeasure
 
+
+# Security
+
+## The classic model overlapped by AI models
+
+* Using MCP (or similar) AI can interact with the local system
+* The AI and the model are the interpreter for lots of natural languages and others
+* This AI can output other languages (scripting or batch languages) and maybe execute them (is it sandboxed ?)
+* Prompt injection is the new name for code injection - data is handled as code
+
+Using this point of view an attack can follow the same steps as with a classical setup where an interpreter is connected to an untrusted input. But it is even more difficult to sanity check the input.
+
 %% TODO: Keras
 
 %% https://visualvm.github.io/ um heapdumps zu analysieren

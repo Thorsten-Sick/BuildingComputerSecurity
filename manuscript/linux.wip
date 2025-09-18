@@ -48,6 +48,8 @@ cat /sys/devices/system/cpu/vulnerabilities/*
 Rootkits: https://linux-audit.com/intrusion-detection-linux-rootkits/
 https://linux-audit.com/dealing-with-linux-malware-insights-by-the-author-of-rkhunter/
 
+Rootkit monitoring is based on monitoring syscalls. But there is an alternative to syscalls: io_uring which is not monitored.
+
 ## EBPF
 
 Kernel hacking with EBPF https://www.graplsecurity.com/post/kernel-pwning-with-ebpf-a-love-story

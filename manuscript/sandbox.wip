@@ -5,6 +5,12 @@
 # Windows Defender (Anti Virus) Sandbox: https://blog.trailofbits.com/2017/08/02/microsoft-didnt-sandbox-windows-defender-so-i-did/
 
 
+## Hakoniwa
+
+Hakoniwa can sandbox tools ont he command line. Or be embedded as Rust library into own code.
+
+https://github.com/souk4711/hakoniwa
+
 %% TODO Flatpack/Bubblewrap
 Alternative to snap. snap store setup is restricted !
 
