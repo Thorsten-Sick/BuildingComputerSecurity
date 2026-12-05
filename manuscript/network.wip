@@ -83,6 +83,11 @@ Netdiscover ARP scanner: https://sourceforge.net/projects/netdiscover/
 %% [PAcket crafting in python](https://scapy.net)
 %% https://www.karlrupp.net/de/computer/nat_tutorial
 
+## NFTables
+
+nft list ruleset  : List NFT ruleset
+conntrack -L  : Shows state of filtered packets
+
 ## NTap
 
 [NTap](https://github.com/botherder/ntap)
@@ -159,8 +164,10 @@ https://github.com/jpillora/chisel
 ### Connection check
 
 * ping
-* traceroute
-* tcpraceroute
+* traceroute (old)
+* tcptraceroute
+* tracepath
+* mtr
 
 ### Downloading
 
@@ -199,7 +206,7 @@ Also: https://observatory.mozilla.org/
 ### PCAP
 
 * ngrep
-* tcpdump
+* tcpdump (packets)
 * wireshark
 * tshark (command line analysis tool)
 * pyshark https://github.com/KimiNewt/pyshark
@@ -210,18 +217,39 @@ eBPF based Ptcpdump extends tcpdump.
 
 ### Local network settings
 
-* ifconfig
+* ifconfig (old)
 * route
 * arp
 * ip (replacement for ifconfig, route)  %% TODO: check what else. Get used to it
 * ethtool (manage physical network devices)
 * iw/owconfig  (manage wireless cards)
 * sysctl (manage network stack)  %% TODO: Dig deeper
+* mtr ping+traceroute
+
+#### ip
+
+ip link show  : check interfaces
+ip route show  : list of routes
+ip route get 1.2.3.4  : check interface and settings to connect to this ip
+ip rule  : rules for policy based routing
+ip addr  : Show adresses
+ip neigh  : neighborhood
+ip monitor  :live view
+ip vrf  : interfaces to virtual routing tables
+ip tunnel  : ip tunnels
+ip maddress  : multicast groups
+ip monitor all . continuous monitor
+
+#### network manager
+
+nmcli general connectivoty  : validate internet state
+networkctl status  : DHCP
+
 
 ### Local network analysis
 
 * netstat
-* ss
+* ss (sockets)
 * lsof
 * fuser
 * iptraf
@@ -254,7 +282,7 @@ eBPF based Ptcpdump extends tcpdump.
 ### Firewalls
 
 * iptables (old)
-* nftables (new)
+* nftables / nft (new)
 
 ### Quick http server
 
@@ -327,6 +355,8 @@ Source: https://wizardzines.com/#posters
 %% TODO: The future internet: https://www.itu.int/en/ITU-T/Workshops-and-Seminars/20181218/Documents/Geoff_Huston_Presentation.pdf
 
 %% TODO: Shodan https://www.sans.org/blog/getting-the-most-out-of-shodan-searches/
+
+%% TODO VNC Resolver is like shodan: https://computernewb.com/vncresolver/
 
 %% TODO: Greynoise.io https://greynoise.io/
 

@@ -190,6 +190,10 @@ The SBOM can be matched to a current vulnerability DB using Grype:
     curl -sSfL https://raw.githubusercontent.com/anchore/grype/main/install.sh | sh -s -- -b ./grype
     grype/grype sbom:sbom.json
 
+## Vulnerability management
+
+SBOMS must be scanned for vulnerabilities. And those prioritised. The tool SecObserve can be used for that.
+
 %% ### UNISBOM
 %% Software BOM on any OS:
 %% https://github.com/evilsocket/unisbom

@@ -6,6 +6,61 @@ Cheat sheet neural networks:
 https://towardsdatascience.com/the-mostly-complete-chart-of-neural-networks-explained-3fb6f2367464
 
 
+## Special AIs for specific tasks:
+
+Audio -> Written text: https://github.com/ggml-org/whisper.cpp
+
+
+
+## LLM For Security
+
+LLM are not creative, not explainable, tend towards the average and past. They are also not deterministic (they behave slightly different every run). But they can be used for security.
+
+All examples are for python. Other languages will need different harness tools.
+
+### Observing AI
+
+The LLM can generate a temporary script to het the job done (smart). All this while ignoring opens source tools that would perfect for this task (not so smart)
+Long story short. It will need permission to execute a python script in the temp folder sometimes.
+
+There is a tendency to request permissions for an interpreted like python and keep those permissions. Not so granular if you allow that.
+
+It is likely the AI will call command line tools, but guessing the arguments if those tools are not common - risky.
+
+Sometimes it is extending the scope. When asked to fix errors in one specific files only it is also modifying other files.
+
+AI also takes functions from other parts of the project and does a copy and paste (in my case: From integration tests to new unit tests). Causing code duplication.
+
+If it saw unit tests with RAM size constraints by decorator, it will also use this constraints: Not necessarily with the sane limits.
+
+Claude created a test with the assert "a is None or a is not None" ... be aware of those empty tests !
+
+### Build a harness
+
+Build a harness of test tools to verify the LLM. Using that you can reduce the impact of the non-deterministic behaviour.
+
+### Unit tests
+
+Harness: Coverage and running the unit tests. Also the program you are unit testing: Does it still behave as expected and has not been altered by the LLM ?
+It will be writing test-code. Use pylint and flake8 to verify the code style.
+
+Benefits: The LLM can create lots of baseline unit tests. By running the coverage tool it will try to write unit tests that test the current behaviour and conserve it that way. Guaranteeing a contract between the API and the caller. Do not expect to get sucker-punch dirty trick unit tests or tests for complex and absurd calls. For example calling an API in the untyped python language with a wrong parameter type. Verification tests for existing bugs and bugs you fixed in the past will also be missing. But a boring to write baseline is very valuable.
+
+Training your Padawans: LLMs will take away the basic tasks you need to learn writing unit tests. Keep some basic unit tests for your Padawans to write manually. Then fast track to write unit tests for fixed bugs, existing bugs and train them to sucker punch the API.
+
+### Documentation
+
+Module and function documentation help generate detailed documentation - which is required by the person who has to fix your code while you spend your vacation for the last 5 years and do not want receive and emergency call. More important: modern IDEs will display tooltips during coding using your documentation. So this is a cool investment.
+
+Harness: pydocstyle (replaced by ruff) and similar to verify documentation. Tooling to compile the documentation
+
+Benefits: Can extend basic code documentation to a detailed one. For example it can add parameters to existing documentation stubs or sort their order. Sometimes it messed a bit with the code or made broken documentation headers (when escape characters were required in the documentation int failed). But the docstyle code checker found that.
+
+Training your Padawan: Leaving short header dcs and some variable description documentation is valuable. Especially for a LLM run to add a pretty formatted header later. What the LLM can not write (ever) is reasoning: Why is this code here ? This has to be written by the code author.
+
+Generating Documentation uses the source code to estimate the required information. Existing documentation is also used. Somehow it does not accept urls in existing documentation and has the tendency to delete that.
+
+
 ## Supervised learning
 
 Tasks:
@@ -81,6 +136,37 @@ LLMs are good at translating one text/language into another. This can be used to
 
 Using this point of view an attack can follow the same steps as with a classical setup where an interpreter is connected to an untrusted input. But it is even more difficult to sanity check the input.
 
+
+# AI tools for security
+
+## Coroot
+
+https://coroot.com/
+
+## Falco Threat detection
+
+https://falco.org/
+
+## Wazuh
+
+XDR, SIEM https://wazuh.com/
+
+
+%% OWASP Top 10 for LLM  https://owasp.org/www-project-top-10-for-large-language-model-applications/
+
+%% Article "The lethal trifecta for AI agents:
+%% access to private data
+%% access to not trustworthy content
+%% external communication
+
+%% AI attack pattern: Accessing JWT token (starting with "eyJ" - more thanks to the base64 encoding than to standard)
+
+%% ignore files to block agents from accessing files and folders: ".cursorignore"
+
+%% Ubuntu and AI:
+%% uses local models via Ollama (Llama, Mistral, ...)
+%% Has modules like Onyx (search in documents) , Open Webui (web interface)
+
 %% TODO: Keras
 
 %% https://visualvm.github.io/ um heapdumps zu analysieren
@@ -90,6 +176,8 @@ Using this point of view an attack can follow the same steps as with a classical
 %% TODO: Malware detection using AI
 
 %% TODO: Pytorch
+
+%% TODO: For translations there are open models from Google: "TranslateGemma"
 
 # Glossary
 

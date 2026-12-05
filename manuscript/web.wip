@@ -183,6 +183,8 @@ https://github.com/s0md3v/Arjun
 
 %%%%%%%%%%%%%%%
 
+%% DSTP: Checks availability of web pages  https://github.com/ycd/dstp
+
 %% TODO: Subdomain enumeration: https://github.com/cakinney/domained
 %% http://michenriksen.com/blog/aquatone-tool-for-domain-flyovers/
 %% https://github.com/michenriksen/aquatone/
@@ -262,3 +264,5 @@ https://github.com/s0md3v/Arjun
 %% OWASP cheat sheets (XSS and more) https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
 
 %% Check which technology is used by a website: https://builtwith.com/
+
+%% Modsecurity https://modsecurity.org/   OWASP WAF

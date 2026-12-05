@@ -3,7 +3,14 @@
 
 !!!!! Notes just for me !!!!! If I want a chapter in the book, cherry-pick stuff !!!!!
 
+What to optimize for:
 
+* CPU
+* Time
+* Memory
+* IO (database, HD access, network access)
+
+Sometimes you will have to trade between those resources.
 
 Making programs fast:
 
@@ -36,156 +43,20 @@ Modern CPUs rewrite programs to be executed in as many parallel micro instructio
 
 % https://media.ccc.de/v/jev22-4704-die_mikroarchitektur_moderner_prozessoren
 
-## Perf
 
-* Perf offers performance metrics for a process. CPU, swaps, Cache misses, ....
+# Hardware overview
 
-%% Tool Hotspot: https://www.kdab.com/hotspot-gui-linux-perf-profiler/
+## Memory check
 
-### Perf
+free -h
+and
+vmstat
 
-### perf-top
+to check if swap is used
 
-### perf-list
 
-### perf-record
+# Profiling Linux bootup
 
-### perf-report
-
-## Python
-
-### Coding tricks
-
-%% Tip use "bisect" module for list search (sorted lists)
-
-### PySpy
-
-[Py-Spy](https://github.com/benfred/py-spy)
-
-%% Does (not yet) have callgrind exports
-%% PySpy is good to profile servers which do not terminate.
-%% Offers a top style display !
-
-{lang="bash"}
-    pip install py-spy
-
-It can attach to running processes using the PID or start the process itself:
-
-{lang="bash"}
-    py-spy record -o flame.svg -- python myprogram.py
-
-### Timeit
-%% Array types and numpy can be faster than lists
-%% timeit module: Run from command line and test code snippets there, use IPython magic %timeit
-%% the book has a decorator "timefn" for functions as example code
-
-### CProfile
-
-{lang="bash"}
-    python -m cProfile -s myprogram.py
-
-Will generate a table on stdout.
-
-To store profiles in a file, call it with:
-
-{lang="bash"}
-    python -m cProfile -o profile.stats myprogram.py
-
-The module "pstats" can load them and process them as well. For digging deeper into the data.
-
-{lang="python"}
-    import pstats
-    p = pstats.Stats("profile.stats")
-    # now: storing, printing, ...
-
-If you just want to have a better view on the data than with the default stdout (and not process the data somehow), use the "snakeviz" visualisation tool.
-
-* Good for function calls
-* It is **not** doing line by line observations
-* It can export statistics for pstats module
-
-
-### Line_profiler
-
-It requires a decorator "@profile" to mark the functions to observe. "kernprof" is the tool to execute the target with.
-
-* It is slow
-*
-
-### Memory_profiler
-
-IPython %memit magic available
-
-{lang="bash"}
-    pip install memory_profiler
-    pip install psutil
-
-To visualize it, use *mprof*. You can add a marker using "with profile.timestamp:" in your code.
-
-* It is really slow
-
-### Unix time tool
-
-Simply use unix time command. Check how much time is spent in user and sys time. If sum of those is much greater than real time: This is an IO problem.
-
-
-### Further Reading
-
-Book "High Performance Python" (Preview)
-
-
-### Other Things
-%% TODO: Hotshot was a python 2 profiler
-%% TODO: kcachegrind has conversion scripts for other profilers
-%% TODO: PYthon 3 uses cProfile/profile for profiling (see default doc)
- or Yappi (https://pypi.org/project/yappi)  Python internal are: cProfile, Profile and hotshot.
-
-## C
-
-### Valgrind
-
-Valgrind is used to detect memory issues. But it can also be used to profile files
-
-https://valgrind.org/docs/manual/cl-manual.html
-
-### callgrind format
-
-https://valgrind.org/docs/manual/cl-format.html
-
-### gprof
-
-* Compile and link with *-pg*
-* gprof program > output.txt
-
-## System
-
-### OProfile
-
-https://oprofile.sourceforge.io
-
-should be in
-
-{lang="bash"}
-    apt install oprofile
-
-
-
-### Powertop
-
-## Display
-
-### KCachegrind
-
-## Compiler flags for performances
-
-- O3
-- fbranch-probabilities, run it, -fprofile-arcs
-
-### System benchmark
-
-tool: sysbench does memory, CPU, IO, ...
-
-## Linux system profiling
 
 From bootup to user logged in:
 
@@ -214,6 +85,275 @@ Detailed investigation with
 * e: end of the journal
 * u snapd: Filter for snapd
 
+%% TODO
+
+# Profiling Linux system
+
+## btop
+
+%% TODO
+
+## OProfile
+
+Not available in Ubuntu 25.10
+
+https://oprofile.sourceforge.io
+
+should be in
+
+{lang="bash"}
+    apt install oprofile
+
+https://en.wikipedia.org/wiki/OProfile
+
+{lang="bash"}
+    opcontrol --start
+    ./${example_file}
+    opcontrol --dump
+    opreport -l ${example_file} > ${output_file}
+    opcontrol --stop
+    opcontrol --shutdown
+    opcontrol --reset
+
+opgprof converts from oprofile data into gprof
+
+kcachegrind converter for debian is in "kcachegrind-converters"
+
+## Powertop
+
+# Profiling running processes
+
+%% TODO
+
+
+# Profiling C programs
+
+## Debug Infos
+
+### In debian installed packages
+
+debuginfod is not supported by kcachegrind it seems. We need debug symbols.
+
+Install a repo for them:
+
+https://documentation.ubuntu.com/server/explanation/debugging/debug-symbol-packages/
+
+sudo apt-get install PACKAGE-dbgsym
+
+to install specific symbols.
+
+sudo apt install debian-goodies for the tool find-dbgsym-packages
+
+In a larger project you will also need the dynamic  library symbols. Getting the direct imports by:
+
+readelf -d  <program>
+
+or
+
+ldd <program>
+
+If the imports are nested you will see more dynamic libraries in kcachegrind.
+
+Find libraries on disk:
+
+ldconfig -p
+
+Get the file path. Search for required dbgsyms:
+
+find-dbgsym-packages [core_path|running_pid|binary_path]
+
+and install those by apt.
+They have to be installed during the valgrind run already.
+
+Getting source packages for C source in kcachgrind:
+
+apt source <package> will install the source in the current directory.
+
+Go to the kcachgrind settings and set the source folder for a specific library to this folder.
+
+### In your own code
+
+
+## Valgrind
+
+Valgrind is used to detect memory issues. But it can also be used to profile files
+
+https://valgrind.org/docs/manual/cl-manual.html
+
+valgrind --tool=callgrind --dump-instr=yes --dump-line=yes --simulate-cache=yes --collect-jumps=yes <program> <parameters>
+kcachegrind callgrind.out.<number>
+
+
+## callgrind format
+
+https://valgrind.org/docs/manual/cl-format.html
+
+## gprof
+
+* Compile and link with *-pg*
+* gprof program > output.txt
+
+# Profiling python programs
+
+
+## Coding tricks
+
+%% Tip use "bisect" module for list search (sorted lists)
+
+%% Use generators, not lists to return data - memory reduction
+
+## PySpy
+
+[Py-Spy](https://github.com/benfred/py-spy)
+
+%% Does (not yet) have callgrind exports
+%% PySpy is good to profile servers which do not terminate.
+%% Offers a top style display !
+
+{lang="bash"}
+    pip install py-spy
+
+It can attach to running processes using the PID or start the process itself:
+
+{lang="bash"}
+    py-spy record -o flame.svg -- python myprogram.py
+
+## Timeit
+%% Array types and numpy can be faster than lists
+%% timeit module: Run from command line and test code snippets there, use IPython magic %timeit
+%% the book has a decorator "timefn" for functions as example code
+
+## CProfile
+
+{lang="bash"}
+    python -m cProfile -s myprogram.py
+
+Will generate a table on stdout.
+
+To store profiles in a file, call it with:
+
+{lang="bash"}
+    python -m cProfile -o profile.stats myprogram.py
+
+The module "pstats" can load them and process them as well. For digging deeper into the data.
+
+{lang="python"}
+    import pstats
+    p = pstats.Stats("profile.stats")
+    # now: storing, printing, ...
+
+If you just want to have a better view on the data than with the default stdout (and not process the data somehow), use the "snakeviz" visualisation tool.
+
+* Good for function calls
+* It is **not** doing line by line observations
+* It can export statistics for pstats module
+
+
+## Line_profiler
+
+It requires a decorator "@profile" to mark the functions to observe. "kernprof" is the tool to execute the target with.
+
+* It is slow
+*
+
+## Memory_profiler
+
+IPython %memit magic available
+
+{lang="bash"}
+    pip install memory_profiler
+    pip install psutil
+
+To visualize it, use *mprof*. You can add a marker using "with profile.timestamp:" in your code.
+
+* It is really slow
+
+## Unix time tool
+
+Simply use unix time command. Check how much time is spent in user and sys time. If sum of those is much greater than real time: This is an IO problem.
+
+
+## Further Reading
+
+Book "High Performance Python" (Preview)
+
+
+## Other Things
+%% TODO: Hotshot was a python 2 profiler
+%% TODO: kcachegrind has conversion scripts for other profilers
+%% TODO: PYthon 3 uses cProfile/profile for profiling (see default doc)
+ or Yappi (https://pypi.org/project/yappi)  Python internal are: cProfile, Profile and hotshot.
+
+
+### KCachegrind
+
+KCachegrind with python:
+
+Install:
+
+sudo apt install pyprof2calltree
+
+Run your testme:
+
+python -m cProfile -o profile_data.pyprof testme.py
+
+Convert your data and open kcachegrind:
+
+pyprof2calltree -i profile_data.pyprof -k
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Perf
+
+* Perf offers performance metrics for a process. CPU, swaps, Cache misses, ....
+
+%% Tool Hotspot: https://www.kdab.com/hotspot-gui-linux-perf-profiler/
+
+### Perf
+
+### perf-top
+
+### perf-list
+
+### perf-record
+
+### perf-report
+
+
+
+## System
+
+
+
+## Display
+
+
+
+
+## Compiler flags for performances
+
+- O3
+- fbranch-probabilities, run it, -fprofile-arcs
+
+### System benchmark
+
+tool: sysbench does memory, CPU, IO, ...
+
+
+
+
 ## Books
 
 "High performance python" https://learning.oreilly.com/library/view/high-performance-python/9781492055013/
@@ -224,6 +364,10 @@ Detailed investigation with
 
 https://github.com/sirupsen/napkin-math
 
+## Rust
+
+https://nnethercote.github.io/perf-book/title-page.html
+
 ## Python
 
 https://wiki.python.org/moin/PythonSpeed/PerformanceTips
@@ -231,6 +375,34 @@ https://jiffyclub.github.io/snakeviz/
 https://pypi.org/project/ProfileEye/
 
 Memray: Memory profiling for Python https://github.com/bloomberg/memray
+
+Fix for memory issues: generators
+
+pytest-memray supports integration in pytest. Including memory limits for tests and leaks in tests (minor leaks must be accepted and are caused by internal python mechanisms and garbage collection).
+Important: @pytest.mark.timeout works with a unittest/pytest hybrid file. But @pytest.mark.limit_leaks and other memray features will fail with a hybrid approach. Go full pytest !
+
+pytest-memray does not abort the unit test ! (the timeout does that). If you are allocating lots of memory, the computer can run OOM before the memory checker can investigate.
+
+sys.getsizeof()   to get the size of any python object
+
+### Improving performance
+
+* Use generators instead of returning lists. This will reduce the memory footprint
+* Use the @functools.lru_cache(10) decorator. This will store the last 10 return values of this function in memory and can reduce CPU or IO (database, network calls). Do this on IO or CPU heavy functions with small return values
+    * with cached_function_name.cache_clear() you can clear the cache and force it to reproduce the data
+* namedtuples are more memory efficient than classes. If you just need a tidy way to store data, use those.
+* dicts offer O(1) performance when retrieving data
+* When chaining iterators, use "itertools.chain" instead of the "+" operator to avoid copies of the lists
+* 
+
+### GIL
+
+Starting with Python 3.13 GIL is gradually removed. you can check it using "sys._is_gil_enabled()". The environment variable "PYTHON_GIL" can switch it on/off.
+
+Before using new features check if your packages are supported: https://pyreadiness.org/
+
+
+
 
 %% Green and power:
 %% comparing languages: https://sites.google.com/view/energy-efficiency-languages/
@@ -256,3 +428,5 @@ Memray: Memory profiling for Python https://github.com/bloomberg/memray
 %% sysstat for background data collection
 
 %% Statistics: Measures are absolute numbers. Metrics are compared to a baseline
+
+%% Coroot: Full stack, EBPF, AI guided

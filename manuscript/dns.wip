@@ -94,6 +94,15 @@ You will also want to use a performant DNS resolver:
 
 https://github.com/blechschmidt/massdns
 
+## Resolver
+
+systemd-resolved  is the demon handling name resolving.
+resolvectl status shows its status
+
+Show name resolution details:
+
+dig +trace google.com
+
 
 ## Alternative DNS servers
 
