@@ -40,6 +40,8 @@
 
 **BLE Profile**: Profiles combine several services. They standardize specific device classes
 
+**Bonding**: Bundling several network interfaces to a logical device - increase resilience
+
 **Bot**: An infected machine that can be remote controlled by the attacker
 
 **Botnet**: Infected machines centrally controlled by the attacker using a C&C
@@ -120,6 +122,8 @@
 
 **FP**: False Positive. A harmless URL or file is detected as malicious
 
+**FRED**_ Flexible return and Event Delivery, the new IDT (Interrupt Descriptor Table) on Intel Hardware
+
 **Firewall**: Network filter. Can reduce allowed traffic on a network connection. Smarter firewalls can maintain some state and decided based on who initiated a connection - internal or external computer ?
 
 **Heap Spraying**: Loading the exploit code several times into different memory areas. Also uses *NOP slides*
@@ -145,6 +149,10 @@
 **Kill chain**: Phases of an attack
 
 **Living off the land**: A tactics where the attacker uses pre-installed software for the attack. This reduces detectable malware on the system
+
+**Living off Trusted Services**: Attackers use common communication platforms for Command and Control or data hosting/exfiltration
+
+**Local Privilege Escalation LPE**: Gain elevated privileges from a low privilege account.
 
 **MAEC5**: Malware sample description language. Covers static features like hashes and behaviour. [MAEC5](https://maecproject.github.io/documentation/maec5-docs/#introduction)
 
@@ -183,6 +191,8 @@
 **Persistence(network)**: Persistence by controlling several systems by either stolen credentials or compromise of a core infrastructure in the network.
 
 **Phishing**: Attack using social engineering to get credentials. Can involve malware or exploits as well
+
+**PLEAK**: LLM System prompt leak
 
 **POLA / Principle Of Least Authortity** see POLP
 
@@ -276,7 +286,9 @@
 
 **UAF / Use After Free vulnerability**: Typical memory corruption bug
 
-**VBS**. Virtualization Based Security, a Windows feature to isolate parts of the memory from the OS. [VBS](https://docs.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-vbs)
+**VBS**: Virtualization Based Security, a Windows feature to isolate parts of the memory from the OS. [VBS](https://docs.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-vbs)
+
+**VLAN**: Virtual LAN segmentation, on switch level, needs VLAN switches
 
 **Vulnerability**: A bug or a flaw that has security implications
 
