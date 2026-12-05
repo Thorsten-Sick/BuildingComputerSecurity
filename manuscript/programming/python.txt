@@ -380,3 +380,5 @@ Adding those can make documentation verification part of your CI/CD pipeline and
 %% Python code check: Ruff (https://github.com/astral-sh/ruff)
 
 %% Drop root privileges
+
+%% loading pickled python classes can be a security issue ! It is important to get the pickled objects from a reliable source. treat them as code that is evaled.
