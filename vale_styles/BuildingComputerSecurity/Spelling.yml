@@ -4,4 +4,6 @@ dicpath: vale_styles/spelling
 dictionaries:
   - en_GB
 level: warning
-ignore: vale_styles/spelling/ignore.txt
+ignore:
+  - vale_styles/spelling/ignore.txt
+  - vale_styles/spelling/technical_terms.txt
