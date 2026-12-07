@@ -528,7 +528,7 @@ covers many attacks on web browsers. Its focus is on the BeEF framework.
 
 %% [How browsers work](https://developers.google.com/web/updates/2018/09/inside-browser-part1)
 
-%% TODO [Encypted SNIs in Firefox](https://blog.mozilla.org/security/2018/10/18/encrypted-sni-comes-to-firefox-nightly/)
+%% TODO [Encrypted SNIs in Firefox](https://blog.mozilla.org/security/2018/10/18/encrypted-sni-comes-to-firefox-nightly/)
 
 %% TODO [Firefox breach detection](https://blog.mozilla.org/blog/2018/11/14/firefox-monitor-launches-in-26-languages-and-adds-new-desktop-browser-feature/?utm_content=buffer1c277&utm_medium=social&utm_source=twitter.com&utm_campaign=buffer)
 

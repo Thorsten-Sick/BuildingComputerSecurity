@@ -203,10 +203,10 @@ I also installed the YAML extension "YAML by Redhat" to get the setting for YAML
 %% STRIDE explained
 %% https://learning.oreilly.com/library/view/threat-modeling/9781492056546/ch03.html#:-:text=This%20is%20what%20STRIDE%20stands%20for%3A,S
 
-%% Continueous threat modeling checklist https://github.com/Autodesk/continuous-threat-modeling/blob/master/Secure_Developer_Checklist.md
+%% Continuous threat modeling checklist https://github.com/Autodesk/continuous-threat-modeling/blob/master/Secure_Developer_Checklist.md
 
 %% This standard calls for a SBOM  https://owasp.org/www-project-software-component-verification-standard/
 
-%% TODO: When creating a concept, gather information on: policies, prodecures and incident responts playbooks. Endpoints 8all machine types), Certificate expiration, Internet footprint, Networking devices, Logging and monitoring, ISP contacts and internet access, external vendors the company depends on, applications being used
+%% TODO: When creating a concept, gather information on: policies, procedures and incident responds playbooks. Endpoints (all machine types), Certificate expiration, Internet footprint, Networking devices, Logging and monitoring, ISP contacts and internet access, external vendors the company depends on, applications being used
 %% A incident response playbook needs a defined trigger. A process to identify an incident. If there is none, the incident will never be declared
 %% Threats: Ransomware, DDOS, employees, insider threats, data exfiltration

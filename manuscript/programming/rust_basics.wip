@@ -158,7 +158,7 @@ Platform matrix: https://doc.rust-lang.org/nightly/rustc/platform-support.html
 
 
 %%% SSDLC features
-%% Code formating:
+%% Code formatting:
 %% Dependency management:
 %% Finding vulnerabilities in dependencies:
 %% Ensure crates/dependencies are signed: Cargo.lock file has hashes

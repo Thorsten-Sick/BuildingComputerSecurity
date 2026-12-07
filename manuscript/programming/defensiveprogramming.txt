@@ -46,7 +46,7 @@ You should expect every input to be at least *accidentally* wrong. In a malware 
 
 ### Reduce complexity
 
-Complexity is cfreated by bad design or bad code. And complexity causes all kinds of trouble:
+Complexity is created by bad design or bad code. And complexity causes all kinds of trouble:
 
 * vulnerabilities
 * Expensive maintenance
@@ -244,7 +244,7 @@ You will also see the only valid reason to use a *goto* in a C program.
     {
         int ret = OK;
         if (a < 0)
-        {   // Always add parantheses, google "goto fail"
+        {   // Always add parentheses, google "goto fail"
             ret = ERR_EXAMPLE;
         }
 
@@ -302,7 +302,7 @@ You will also see the only valid reason to use a *goto* in a C program.
 Tricks used:
 
 * asserts protect agains things that "can never happen"
-* variables are intialized when declared
+* variables are initialized when declared
 * success of allocating memory is checked
 * Return values are centrally declared and used through the project
     * Like written in the code: They would belong into a central header file

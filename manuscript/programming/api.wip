@@ -120,7 +120,7 @@ https://owasp.org/www-project-api-security/
 
 %% In OAuth2 you can define a scope: which part of the API can the token access. Used decides. But not the object ! This is DAC ( Discretionary Access Control) . On top of that can be MAC (Mandatory Access Control) where the user does not have all access himself
 
-%% URLs can contain short lived capabilties by attaching a unique token
+%% URLs can contain short lived capabilities by attaching a unique token
 
 %% Logging
 
@@ -163,7 +163,7 @@ https://owasp.org/www-project-api-security/
 ## JWT
 
 Contain user data, a signature and the crypto-settings. Make sure to verify the crypto settings and check the signature. You will also need a DB of revoked JWTs or valid JWTs at the backend.
-Avoid the "none" algorithm for obvious reasons. The attacker can change the algortihm and if you do not verify downgrade it.
+Avoid the "none" algorithm for obvious reasons. The attacker can change the algorithm and if you do not verify downgrade it.
  The "jwt_tool" can be valuable for jwt hacking.
 
 {lang="bash"}
@@ -171,7 +171,7 @@ Avoid the "none" algorithm for obvious reasons. The attacker can change the algo
 
 Will try to find the secret by hash cracking.
 
-Also check authentication token randomness: Log in everal times (1000), get the tokens and find similarieites
+Also check authentication token randomness: Log in everal times (1000), get the tokens and find similarities
 
 %% Train API hacking in this hackable online API: https://reqres.in/
 

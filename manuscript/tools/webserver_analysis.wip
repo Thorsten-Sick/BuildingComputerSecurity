@@ -27,7 +27,7 @@ dig with the parameter ANY can return valuable data like:
 
 A domain can be hosted on several ips and the DNS is just returning the closest one.
 
-Missing is the name of the regiserting person/entity. It is redacted.
+Missing is the name of the registering person/entity. It is redacted.
 
 ## Geoip
 

@@ -167,7 +167,7 @@ LibFuzzer supports a Corpus for Input and Output samples to test with. This impr
 
 
 %% ## AFL-Unicorn
-%% Fuzz any binaries (especially firmware) without havingthe source. Supports several arhcitectures
+%% Fuzz any binaries (especially firmware) without having the source. Supports several architectures
 %% https://medium.com/hackernoon/afl-unicorn-fuzzing-arbitrary-binary-code-563ca28936bf
 %% https://github.com/Battelle/afl-unicorn
 

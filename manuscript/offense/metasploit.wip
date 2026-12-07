@@ -209,7 +209,7 @@ Modify file times
     timestomp <file> -v    # List times
     timestomp <file> -z "04/12/2000 13:02:01"    # set all timestamps
 
-    %% TODO: Read and itnegrate https://resources.infosecinstitute.com/topic/mitre-attck-vulnerability-timestomping/
+    %% TODO: Read and integrate https://resources.infosecinstitute.com/topic/mitre-attck-vulnerability-timestomping/
 
 Clear event logs
 
