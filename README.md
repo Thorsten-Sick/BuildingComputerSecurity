@@ -1,6 +1,10 @@
 Concept in-a-hurry
 ==================
 
+This is my brain dump. Whenever I have valuable knowledge I do not want to forget - but I not want ion my active memory - I dump it here.
+
+For me and anyone else who can use it. But this is more:
+
 I want to create a collection of hands on tips how to secure computers (focus on software engineering, some hardware, less administration).
 
 Tips should be independent chapters for the smart engineer-without-security-knowledge.
@@ -50,13 +54,16 @@ Vale example
 
 Vale is a smarter spellchecker with additional writing guides.
 
-vale manuscript/teaching/*.txt
-
-Dicts is in vale_styles/spelling. The ignore list is there as well.
-
+tools/spellcheck.sh
 
 For Future Use
 --------------
 
 Diagrams:
 Zenuml.com
+
+
+Memento
+-------
+
+I want to keep it focused. Security topics only. AI (non security at least) and Administration stuff is in another brain dump.
