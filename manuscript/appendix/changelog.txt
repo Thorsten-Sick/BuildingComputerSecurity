@@ -104,6 +104,11 @@ changelog to make it simpler for you to find the new sections.
 %% Synergies: Python, golang, API, Web, TLS, Dependencies, profiling, sql injection
 %% merge coding.wip and security_process chapter "code reviews"
 
+## December 2026
+
+* Upgrading the spell checker
+* Fixing typos and similar errors
+
 ## Aug 2025
 
 * [RSS](#chapter-rss-feed) feed space started
@@ -229,7 +234,7 @@ Small additions:
 * Extended *glossary*
 * *Programming/compiling*: visual studio added
 * *Testing-compiling* extended
-* Decission: I will remove the target audience from all chapters. Also the author as long as it is just me. 3rd party authors will get the credits.
+* Decision: I will remove the target audience from all chapters. Also the author as long as it is just me. 3rd party authors will get the credits.
 
 
 ## December 2019
