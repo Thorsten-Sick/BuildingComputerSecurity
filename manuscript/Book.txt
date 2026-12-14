@@ -67,6 +67,7 @@ offense/burp.txt
 offense/zap.txt
 offense/mitmproxy.txt
 offense/nmap.txt
+offense/metasploit.txt
 appendix/part_appendix.txt
 appendix/externalreferences.txt
 appendix/rss_feeds.txt

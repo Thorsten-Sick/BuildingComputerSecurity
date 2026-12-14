@@ -156,21 +156,15 @@ There is a safety standard called "MISRA" - it is especially relevant for Embedd
 
 [Wikipedia on Misra](https://en.wikipedia.org/wiki/MISRA_C)
 
-### Special tool: Splint
-
-Splint is a classic tool for Code analysis for C programs. It works out of the box and is a simple entry level tool.
-
-Drawback: It sacrificed detection power to this simplicity.
-
 ### Special tool: Flawfinder
 
-As simple as Splint. Run it in your directory and it will point out risky regions in your code. As it is a "grep on speed" it will have its limits. But use it and fix all bugs it finds before going to the next level.
+Run it in your directory and it will point out risky regions in your code. As it is a "grep on speed" it will have its limits. But use it and fix all bugs it finds before going to the next level.
 
 [Flawfinder has an own chapter](#chapter-flawfinder)
 
 ### Special tool: CPPCheck
 
-A more advanced tool than splint or flawfinder. It does work out of the box but also supports configuration files. In those files you describe your library interfaces and the parameters they accept.
+This is more advanced than flawfinder. It does work out of the box but also supports configuration files. In those files you describe your library interfaces and the parameters they accept.
 CPPCheck then can validate all calls to those functions. If you plan more serious validation, go for this tool.
 
 Page for [CppCheck](http://cppcheck.sourceforge.net/)
