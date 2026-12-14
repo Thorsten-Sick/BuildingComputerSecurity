@@ -1,6 +1,6 @@
 # Fuzzing {#chapter-fuzzing}
 
-%% Run fuzzers in sandboxes / VMs !
+To protect you environment from side effects, run fuzzers in sandboxes, VMs or containers !
 
 Fuzzing inserts random data into the system with the goal to cause invalid states. This can crash the application, leak memory, cause unresponsiveness, trigger endless loops, create log storms ...
 
@@ -148,6 +148,16 @@ The best resource so far is the README:
 
 on your system if you installed the package.
 
+### AFL-Unicorn
+
+Sometimes you want to fuzz binaries without having the source code. Ths can also be Firmware. In this case you can use AFL-unicord as described in this blog post:
+
+[Blog post](https://medium.com/hackernoon/afl-unicorn-fuzzing-arbitrary-binary-code-563ca28936bf)
+
+AFL ist fuzzing the target being run in the unicorn emulation.
+
+[AFL unicorn](https://github.com/Battelle/afl-unicorn)
+
 ## libFuzzer
 
 %% Coverage guided mutation based fuzzing
@@ -166,10 +176,7 @@ LibFuzzer supports a Corpus for Input and Output samples to test with. This impr
 %% .. TODO: more libFuzzer
 
 
-%% ## AFL-Unicorn
-%% Fuzz any binaries (especially firmware) without having the source. Supports several architectures
-%% https://medium.com/hackernoon/afl-unicorn-fuzzing-arbitrary-binary-code-563ca28936bf
-%% https://github.com/Battelle/afl-unicorn
+
 
 ## More fuzzing tricks
 
@@ -179,15 +186,9 @@ LibFuzzer supports a Corpus for Input and Output samples to test with. This impr
 * Fix found bugs ASAP, so your fuzzer can dig deeper
     * Some smart fuzzers can cluster the crashes by the bugs they belong to
 
-%% ## Interacting with the target:
+## Windows UI
 
-%% If it is a Windows GUI:
-
-%% * Pywinauto https://pywinauto.readthedocs.io/en/latest/ to click all the buttons
-%% * Pyperclip https://pypi.org/project/pyperclip/ to transfer the manipulated data. It is cross platform
-
-%% With pywinauto you can also check for popping error dialogs
-
+You can automate a windows GUI using [Pywinauto](https://pywinauto.readthedocs.io/en/latest/) and also collect error dialogs. By using [Pyperclip](https://pypi.org/project/pyperclip/) you can interact with the clipboard and inject data there.
 
 %% ## Automated crash analysis
 

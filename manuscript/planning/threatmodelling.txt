@@ -37,6 +37,7 @@ Please read that and other sources to find your set of methods.
 Some of those methods I'll explain here. But:
 I'll limit the list to special ones, but not necessarily the best:
 
+* The CIA checklist Confidentiality, Integrity, Availability as a start.
 * STRIDE
 * Attack tree
 * Persona non Grata (PnG)
@@ -66,7 +67,10 @@ After you read the details, here a short checklist for your convenience:
 * Denial of Service
 * Elevation of privilege
 
-%% TODO: Stride-LM    integrates Lateral Movement
+### Stride-LM
+
+Integrates Lateral Movement. Lateral movement is when an attacker moves from one system to another. Today most systems are networked. So this extension is very relevant.
+
 
 ## Attack tree
 
@@ -174,7 +178,6 @@ I also installed the YAML extension "YAML by Redhat" to get the setting for YAML
 %% Abuser: Anyone who wants to abuse the system
 %% asset: Things of value. Monetary or other
 %% Threat: Means by which an abuser can compromise an asset. Human abusers or catastrophes (bush fire)
-%% CIA: Confidentiality, Integrity, Availability
 %% No Hollywood scenarios ! Be realistic
 %% Defense in depth
 
@@ -189,7 +192,6 @@ I also installed the YAML extension "YAML by Redhat" to get the setting for YAML
 %% https://learning.oreilly.com/library/view/threat-modeling/9781492056546/
 
 %% Check trust boundaries
-%% Attack tree
 %% Fishbone diagrams (Ishikawa)
 %% Also cover invisible stuff: OS, updates, containers, dependencies like OS components, supply chain, programming language
 %% Security / trust boundaries: Which external elements do we have to trust ? HW/SW/Services

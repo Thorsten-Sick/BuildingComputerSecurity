@@ -135,15 +135,18 @@ There are several levels of warnings in your compiler. If those are not enough, 
 * use *-Wextra* for even more tests than by -Wall
 * printf format checks: *gcc -Wformat -Wformat-security -Werror=format-security*
 * gcc -D_FORTIFY_SOURCE=1: Macros replace some risky functions (memcpy, ...) and check the parameters - during compile time [Fortify Source](https://access.redhat.com/blogs/766093/posts/1976213)
+* FORTIFY_SOURCE=2: Buffer overflow detection at runtime (and some other things)
+* FORTIFY_SOURCE=3: Enhanced buffer overflow detection at runtime in comparison to level 2 - expect some size/performance impact
 * Check for format buffer overflow: *-Wformat-overflow=1* (the conservative setting)
+* -fsanitize=bounds: Array bounds check
+* -fstrict-flex-arrays: Checking trailing arrays in structs
+* harden-control-flow-redundancy: Monitor control flow in the program. Protect against ROP
 
 %% TODO: https://airbus-seclab.github.io/c-compiler-security/
 
-%% TODO: -D_FORTIFY_SOURCE=2 (maybe 3 !)
-%% TODO: -fsanitize=bounds fsanitize-undefined-trap-on-error
-%% TODO: -fstrict-flex-arrays
+
+%% TODO: fsanitize-undefined-trap-on-error
 %% TODO: -Wstringop-truncation
-%% TODO: -fharden-control-flow-redundancy
 
 
 %% TODO: Clang warnings

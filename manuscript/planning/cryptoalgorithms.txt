@@ -89,6 +89,8 @@ Links:
 * [BCrypt](https://de.wikipedia.org/wiki/Bcrypt)
 * [PBKDF2](https://de.wikipedia.org/wiki/PBKDF2)
 
+The OWASP [cheat sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) for iterations mentions 600 000 iterations for PBKDF2-HMAC-SHA256 in 2026.
+
 %% .. TODO: Verify and dig deeper: length of hash and quality
 
 %% TODO: [woot 16 ruddick](https://www.usenix.org/conference/woot16/workshop-program/presentation/ruddick)
@@ -143,7 +145,6 @@ Some of those modes need more data in addition to the password to initialize the
 
 
 %% TODO: Broken are 1024 bit RSA/DSA; 160 bit ECDSA; 80/112 bit 2TDEA; MD5
-%% TODO: Good password hashing: PBKDF2+salt+>32bit iterations >=10000
 
 ## Authenticated Encryption
 

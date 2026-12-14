@@ -234,7 +234,17 @@ On how to process them using logstash: [logstash for auth log](https://www.elast
 
 %% TODO: Python and SSH ?
 
-%% Against brute forcing: fail2ban and denyhosts
+## Brute force protection
+
+Protect against brute force attacks using [fail2ban](https://github.com/fail2ban/fail2ban) which blocks IP addresses with to many login attempts.
+
+To build a tarpit slowing down the attacker, use [endlessh](https://jakami.de/2021/09/ssh-honeypot-fuer-angreifer-mit-endlessh/)
+
+%% Against brute forcing:  denyhosts
+
+## Audit your SSH
+
+The tool to audit your SSH configuration (Client and server) is [ssh-audit](https://github.com/jtesta/ssh-audit).
 
 ## Telnet
 
@@ -258,8 +268,6 @@ each release ...
 %% fail2ban to block brute forcing  https://www.fail2ban.org/wiki/index.php/Main_Page
 %% You write a filter and logic for logs. On trigger it will block an ip address
 
-
-%% tarpit honeypot endlessh https://jakami.de/2021/09/ssh-honeypot-fuer-angreifer-mit-endlessh/
 
 %% Tiny-ssh-honeypot
 

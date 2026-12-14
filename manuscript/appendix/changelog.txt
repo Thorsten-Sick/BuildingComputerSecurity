@@ -108,6 +108,8 @@ changelog to make it simpler for you to find the new sections.
 
 * Upgrading the spell checker
 * Fixing typos and similar errors
+* Metasploit added
+* improved: crypto algorithms, passwords, threat modelling, compiling, fuzzing and ssh
 
 ## Aug 2025
 
